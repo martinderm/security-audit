@@ -49,7 +49,7 @@ Run the bundled suites with `node --test` from this repository root:
 suites in `diff-review/`, `unit-review/`, `deps/` and `delegate/`.
 
 Tested on plain Windows (2026-12-24, Node 24.22.1): the top-level suites pass
-(238 tests, 190 pass, 0 fail, 48 skipped for FIFO/symlink cases unavailable on
+(238 tests, 190 pass, 0 fail, 48 skipped for FIFO, symlink and POSIX-path cases unavailable on
 plain Windows). The nested suites fail on plain Windows because their fixtures
 need POSIX symlinks, POSIX paths and shell scripts (EPERM/ENOENT/exit 127);
 upstream CI likewise runs them only on Linux and macOS. Run the full suite under
@@ -83,7 +83,8 @@ Local deviations from the pinned upstream:
 1. **Layout**: only upstream `skills/security-audit/` is carried, flattened to the repository root;
    upstream repository-root files outside it (`bench/`, `containers/`, `.github/`, `CONTRIBUTING.md`,
    `SECURITY.md`, upstream root README) are not carried; this fork keeps its root `LICENSE` and
-   `.gitattributes`.
+   `.gitattributes`. Upstream skill documentation that points to `containers/README.md` therefore
+   references the upstream repository root, which this fork does not carry.
 2. **`SKILL.md`**: the section `Local operation (Daedalus ecosystem)` covers output location, subagent
    mapping, the sandbox boundary, the validator/safe-open requirement, the boundary to diff-scoped
    code review and workspace locking. One sentence in the six-phase output-directory rule points at
@@ -101,7 +102,9 @@ Local deviations from the pinned upstream:
 5. Run `node --test` for the bundled `.test.cjs` suites: the top-level validators and scripts plus
    `diff-review/`, `unit-review/`, `deps/` and `delegate/`. Upstream CI runs the top-level suites on
    Windows; the `diff-review/`, `unit-review/`, `deps/` and `delegate/` suites use POSIX git/shell
-   fixtures and are not verified on Windows. Record the actual results on the platform used.
+   fixtures and are not verified on Windows. Upstream CI also runs
+   `python3 -B delegate/omp-source.test.py` on non-Windows platforms. Record the actual results on
+   the platform used.
 6. Record the new pin and any behaviour change in the commit message.
 
 ## License
