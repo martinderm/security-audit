@@ -86,9 +86,10 @@ Local deviations from the pinned upstream:
    `.gitattributes`. Upstream skill documentation that points to `containers/README.md` therefore
    references the upstream repository root, which this fork does not carry.
 2. **`SKILL.md`**: the section `Local operation (Daedalus ecosystem)` covers output location, subagent
-   mapping, the sandbox boundary, the validator/safe-open requirement, the boundary to diff-scoped
-   code review and workspace locking. One sentence in the six-phase output-directory rule points at
-   that section. All other text is upstream.
+   mapping, the delegation-driver restriction, the sandbox boundary, the validator/safe-open
+   requirement, dependency-check egress, the boundary to diff-scoped code review and workspace
+   locking. One sentence in the six-phase output-directory rule points at that section. All other
+   text is upstream.
 3. **`README.md`**: this file replaces the upstream README; it documents requirements, integration and
    the update recipe.
 
